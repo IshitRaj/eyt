@@ -17,3 +17,6 @@ dist/
 build/
 coverage/
 *.log
+
+# Private research notes kept on this Mac
+/docs/RESEARCH.md
