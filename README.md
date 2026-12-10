@@ -4,19 +4,21 @@
 
 EYT is an experimental, open-source [Agent Skill](https://agentskills.io/specification) for building and reviewing **web applications and SaaS**. It tries to act as the engineering guide a user might not know to ask for: choosing a sensible architecture, avoiding generic UI decisions, writing readable code, protecting data, handling failure and checking whether real user journeys work.
 
-**Version v0.3.0 (experimental, 21 November 2026).** This release contains research-informed engineering guidance. Its real-world effectiveness has yet to be established through controlled evaluation.
+**Version v0.4.0 (experimental, 10 December 2026).** This release contains research-informed engineering guidance. Its real-world effectiveness has yet to be established through controlled evaluation.
 
 ## The problem
 
 Someone can describe the app they need without knowing to request server-side authorization, reliable write feedback, meaningful empty states, maintainable module boundaries, or a test that actually opens the sign-in screen. AI coding agents may make plausible choices that compile but fall short of those expectations.
 
-EYT attempts to bridge the gap **without turning every hobby project into enterprise architecture**. It tells the agent what to examine, what default to choose, what AI-generated shortcuts to watch for, and how to test that the decision works.
+EYT helps the agent choose an approach suited to the project, recognize likely failures and check the result.
 
-## What changed in v0.3.0
+## What changed in v0.4.0
 
-The shorter core skill now asks the agent to identify what a revision must preserve, rerun those checks, and investigate a failed repair against the last working state. The references show how to check whether a regression test can detect the original fault, scope tool permissions, and exercise a UI with real content, keyboard input and failure recovery.
+The skill and its nine references use shorter, direct instructions. Repeated warnings and process requirements have been consolidated while keeping ownership, recovery and verification checks.
 
-The evaluation materials now use neutral task prompts, repeated paired runs and audited hidden checks. See the [comparison protocol](evaluations/RUBRIC.md) and [release notes](releases/v0.3.0.md) for the evidence, limitations and decisions that still need testing.
+Design guidance now starts with the subject, audience and real content. Code examples clarify validation boundaries and recoverable errors. Review guidance asks agents to confirm findings and finish once the affected work is checked.
+
+The package checker now catches skill links that would break when installed on their own. See the [changelog](CHANGELOG.md), [release notes](releases/v0.4.0.md) and [evaluation protocol](evaluations/RUBRIC.md).
 
 ## A one-minute example
 
@@ -24,9 +26,9 @@ A beginner asks:
 
 > Build a reading tracker where people can sign in, save links, and mark them finished. Make it look nice.
 
-Without enough context, an agent might build an attractive mockup with sample activity, client-only accounts, one large component and a "Saved" toast before persistence. This is a possible failure pattern, **not a claim about every agent**.
+A plausible implementation might show "Saved" before the write succeeds or protect records only through visible UI controls.
 
-With EYT, the agent is instructed to choose a proportionate approach: establish actual account ownership, separate durable records from UI drafts, show truthful pending/error states, give the primary Save action a clear reading path, organize cohesive feature logic, and test signup through the actual UI and a save after reload. It should report what was checked rather than assume it worked.
+EYT asks the agent to enforce ownership, keep drafts separate from saved records, show accurate feedback and check signup through save and reload. It reports what was observed and what remains unverified.
 
 ## Install the single skill
 
@@ -53,33 +55,37 @@ mkdir -p .claude/skills
 cp -R /path/to/eyt/skills/eyt .claude/skills/eyt
 ```
 
+### Global installation
+
+For Codex, copy the full skill folder to `~/.codex/skills/eyt`. For Antigravity, use `~/.gemini/config/skills/eyt`. Preserve local edits when replacing an existing installation. These paths were checked against the installed clients on 10 December 2026.
+
 Restart or reload a session after installation if your agent doesn't discover new skills automatically. Consult your client documentation if the path differs. We have not independently verified every client on every version.
 
 ## Upgrading an existing installation
 
-Replace the existing project-local `eyt` skill directory with the full `skills/eyt/` folder from v0.3.0, including all reference files. If you modified a local copy, review and preserve those changes first. Open a new agent session and confirm it loads the intended version.
+Replace the existing project-local `eyt` skill directory with the full `skills/eyt/` folder from v0.4.0, including all reference files. If you modified a local copy, review and preserve those changes first. Open a new agent session and confirm it loads the intended version.
 
-The skill name and invocation remain `eyt`. Existing projects do **not** need architecture or UI rewrites just because the guidance changed. EYT should continue to respect approved designs, existing contracts and data.
+The skill name and invocation remain `eyt`. Apply the guidance within the existing design, contracts and data model.
 
 ## Ask the agent to use it
 
 **Starting a project**
 
-> Use EYT to build a small personal reading tracker. I know the features I want, but not all the architecture and security decisions. Choose simple, justified defaults, create a usable interface, write readable maintainable code, and test the real user journey. Do not add tracking, payments or deployment.
+> Use EYT to build a local reading tracker. Choose a simple structure and clear interface, then test saving and retrieving a link.
 
 **Improving existing code**
 
-> Use EYT to review this application. Identify actual problems in readable code structure, data flow, UI states and trust boundaries. Distinguish critical faults from style choices. Keep approved UI and behavior unchanged. Fix confirmed root causes in narrow, verified changes.
+> Use EYT to review this application and fix confirmed problems in code structure, data flow and UI states. Preserve approved behavior and check each correction.
 
 **Planning only**
 
-> Use EYT in planning-only mode. Produce a concise engineering brief, user journeys, architecture decisions, trust boundaries, failure states, and acceptance checks. Do not write code or deploy.
+> Use EYT to plan this feature. Give me the user journey, main decisions, failure paths and acceptance checks.
 
 **Release review**
 
-> Use EYT to review launch readiness. Run checks you have access to and report exact failures, unknowns and approvals still required. Do not deploy without permission.
+> Use EYT for a read-only launch review. Run safe checks and report failures, gaps and release decisions.
 
-For OpenCode, the agent must actually load the skill using its skill mechanism. Mentioning EYT without the tool loading `SKILL.md` does not establish that the instructions were applied. See the [official OpenCode skill documentation](https://opencode.ai/docs/skills).
+Confirm that the client loads `SKILL.md`. For OpenCode, see its [skill documentation](https://opencode.ai/docs/skills).
 
 More examples: [usage prompts](examples/USAGE_PROMPTS.md).
 
@@ -109,11 +115,11 @@ eyt/
 └── scripts/ and tests/          Static packaging checks only
 ```
 
-The primary skill is intentionally compact. It asks the agent to read relevant references when necessary instead of loading an encyclopedia into each small task.
+The primary skill links to references the agent reads as needed.
 
 ## Testing and evidence
 
-There has been one **informal, unreplicated comparison reported by a user**, reviewed by a second LLM. It reported a better end-to-end user flow in the EYT-assisted candidate, but also found a session-storage weakness there. The candidate source trees and original execution traces were not independently audited here. The reviewer report alone **does not establish causality, general improvement or security effectiveness**. Neither v0.2.0 nor v0.3.0 has a controlled comparison.
+There has been one **informal, unreplicated comparison reported by a user**, reviewed by a second LLM. It reported a better end-to-end user flow in the EYT-assisted candidate, but also found a session-storage weakness there. The candidate source trees and original execution traces were not independently audited here. The reviewer report alone **does not establish causality, general improvement or security effectiveness**. Versions v0.2.0 through v0.4.0 have no controlled comparison.
 
 To help evaluate EYT:
 
@@ -133,9 +139,9 @@ python3 -m unittest discover -s tests -v
 
 Passing these tests means the package has a valid structure and links. **It does not test that an agent follows EYT or builds better software.**
 
-## What it does not promise
+## Limits
 
-EYT does not guarantee security, accessibility, legal compliance, performance, production readiness, maintainability or bug-free applications. It does not have authority to deploy, collect analytics, activate payments or delete live data. It is not a universal stack, UI theme, code generator or substitute for adversarial testing. The original observations come primarily from **one evolving project**, not a representative study of AI-generated software.
+EYT provides experimental guidance. Security, accessibility, performance and release readiness need checks suited to the application. Its original observations come primarily from **one evolving project**. Deployment and other external actions follow the user’s authorization.
 
 See [origins and limitations](docs/ORIGINS_AND_LIMITATIONS.md) and [field notes](docs/FIELD_NOTES.md). Criticism and corrections are welcome through issues and pull requests.
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0] - 2026-12-10 (experimental prerelease)
+
+- Simplified the skill and all nine references, consolidating repeated warnings and process language.
+- Expanded design decisions around real content, coherent composition, typography, useful motion and platform conventions.
+- Clarified validation boundaries, recoverable failures and migration of legacy callers.
+- Added focused checks for changes that spread, review findings and preserved feature behavior.
+- Updated examples, contribution guidance, evaluation wording and evidence limits.
+- Added a packaging check and regression test for links escaping the standalone skill directory.
+- Kept one skill named `eyt`, its reference layout and MIT license.
+- Research-informed guidance remains experimental. Packaging checks and eight unit tests pass. Controlled evaluation of v0.4.0 remains outstanding.
+
 ## [0.3.0] - 2026-11-21 (experimental prerelease)
 
 - Shortened the skill entry point and linked all nine references by task. Added checks for retained requirements after revisions.

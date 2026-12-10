@@ -42,6 +42,20 @@ class RepoCheckTests(unittest.TestCase):
             (root / "bad.md").write_text("Word\u2014word", encoding="utf-8")
             self.assertEqual(1, len(checker.validate_plain_dashes(root)))
 
+    def test_links_survive_standalone_skill_installation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            skill = root / "skills" / "eyt"
+            refs = skill / "references"
+            refs.mkdir(parents=True)
+            (root / "README.md").write_text("[skill](skills/eyt/SKILL.md)")
+            (refs / "guide.md").write_text("Guide")
+            (skill / "SKILL.md").write_text("[guide](references/guide.md) [repo](../../README.md)")
+            self.assertEqual(
+                ["Broken or escaping relative link: skills/eyt/SKILL.md -> ../../README.md"],
+                checker.validate_links(root),
+            )
+
     def test_valid_relative_link(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

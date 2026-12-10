@@ -9,7 +9,7 @@ Copy for each actual run. Use common identifiers across [paired runs](RUBRIC.md#
 | Model/version, harness, settings or seed, permissions and limits | |
 | Assigned condition, EYT commit, delivery method and observable loading evidence | |
 | Initial and follow-up prompts, intervention policy and stopping rule | |
-| Public checks, prespecified hidden criteria and grader self-check results | |
+| Public checks, hidden criteria chosen before the run and grader self-check results | |
 
 | Outcome | Initial snapshot | Revised snapshot |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Copy for each actual run. Use common identifiers across [paired runs](RUBRIC.md#
 | Required behavior passed/applicable | | |
 | Newly requested behavior passed/applicable | N/A | |
 | Previously passing retained behavior lost/eligible | N/A | |
-| Agent assertions by behavior, valid seeds caught/applicable, invalid tests | | |
+| Agent assertions by behavior, valid seeded faults caught/applicable, invalid tests | | |
 | Security negatives, allowed operations, critical failures | | |
 | UI journey, viewport, input method, failure/recovery observations | | |
 | Readability evidence on selected path, new dependencies | | |

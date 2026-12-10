@@ -52,6 +52,7 @@ def validate_skill(path: Path) -> list[str]:
 
 def validate_links(root: Path) -> list[str]:
     errors: list[str] = []
+    skill_dir = root / "skills" / "eyt"
     for doc in root.rglob("*.md"):
         if ".git" in doc.parts:
             continue
@@ -65,7 +66,9 @@ def validate_links(root: Path) -> list[str]:
             if not target:
                 continue
             resolved = (doc.parent / target).resolve()
-            if not resolved.is_relative_to(root.resolve()) or not resolved.exists():
+            # Users install the skill directory on its own.
+            boundary = skill_dir if doc.is_relative_to(skill_dir) else root
+            if not resolved.is_relative_to(boundary.resolve()) or not resolved.exists():
                 errors.append(f"Broken or escaping relative link: {doc.relative_to(root)} -> {destination}")
     return errors
 

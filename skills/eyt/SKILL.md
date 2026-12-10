@@ -3,36 +3,40 @@ name: eyt
 description: Guide proportionate engineering decisions when building, changing or reviewing web apps and SaaS, including UI, persistence, trust boundaries and verification.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # EYT: Engineer Your Thing
 
-Use this experimental skill to turn a product request into observable behavior. Start with the user's task, the repository's conventions and the permissions already granted. For a plan or review, deliver the requested analysis. For a build or change, implement and verify the requested behavior. Publishing, destructive operations and new data collection each need authorization covering that action.
+Turn the user's request into working software with clear code and evidence that it works. EYT is experimental. Follow the user's scope, project conventions and existing permissions. Carry out routine decisions yourself and explain material trade-offs. Ask when a decision changes the agreed scope or risks live data, privacy or availability.
 
-## Establish the change
+## Understand the change
 
-- Trace the primary action from the user's entry point to its visible result. Identify who can perform it, where the authoritative data lives and which failure would matter most. A static page may need only a reading order, working links and a narrow-screen check.
-- On an existing feature, identify what the new requirement replaces and which neighboring behavior still matters. Run a relevant existing check or capture an observable baseline before editing. Include existing records or callers when a change crosses a stored-data or API boundary.
-- Respect approved designs and contracts. Resolve routine choices from project evidence. Raise a conflict when it materially changes scope, data ownership or user-visible behavior. Consult the [decision guide](references/decision-guide.md) when the right level of infrastructure is unclear.
+Trace the user's main action from entry point to result. Identify who can perform it, where the data lives and what a failure would mean.
 
-## Implement the smallest coherent change
+For an existing feature, identify what the new requirement replaces and what must still work. Run a relevant check or capture a baseline before editing. Include existing records and callers when storage or APIs change.
 
-Follow one real path through the feature. Keep parsing, policy, storage and feedback easy to locate wherever those responsibilities already live. Reuse established components and dependencies. A new package or abstraction should solve a concrete problem worth its maintenance cost. See [architecture and readability](references/architecture-and-readability.md) for boundary changes, [code craft](references/code-craft.md) for dense logic or a [worked vertical slice](references/vertical-slice-playbook.md) for a new account-backed feature.
+Match the solution to the project. A static page may need readable content, working links and a responsive layout. An account-based app also needs verified identity, ownership and durable writes. Use the [decision guide](references/decision-guide.md) when the right scope is unclear.
 
-Read only the references implicated by the task.
+## Build a complete path
 
-| When the change touches | Decision to make and check |
+Follow one feature through input, policy, storage and visible feedback. Keep its responsibilities easy to find. Reuse established components and dependencies. Add a layer or package when it solves a concrete problem worth maintaining.
+
+Read the references relevant to the change.
+
+| Task | Guidance |
 | --- | --- |
-| Screens or interaction | Give real content and the next action a clear reading order. Follow approved components, keyboard interactions and responsive behavior. Check the actual task with representative content and relevant pending, empty, failed or completed states. See [UI/UX and accessibility](references/ui-ux-and-accessibility.md). |
-| Inputs, accounts or integrations | Validate untrusted input where authority resides. Derive ownership from verified identity and apply it to related records, lists and exports. Exercise both an allowed action and its denied counterpart with isolated data. See [security and privacy](references/security-and-privacy.md). |
-| Writes or asynchronous work | Decide when success is durable. Preserve recoverable input on failure. If a write can commit before a response is lost, reconcile a retry against the original intent. Bind late responses to the initiating view and account. See [data and state](references/data-and-state.md). |
-| A suspected implementation shortcut | Trace its consequence for this product and choose a check that would expose it. The [failure patterns](references/agent-failure-patterns.md) pair examples with verification probes. |
+| Design or interaction | Choose a direction from the subject, audience and supplied taste guide. Use real content, clear actions and the approved design system. Check keyboard, responsive and failure behavior. See [UI/UX](references/ui-ux-and-accessibility.md). |
+| Inputs, accounts or integrations | Validate untrusted input and enforce ownership where authority resides. Check allowed and denied actions. See [security and privacy](references/security-and-privacy.md). |
+| Writes or asynchronous work | Define when success is confirmed. Preserve drafts, reconcile uncertain retries and bind late responses to the right account and view. See [data and state](references/data-and-state.md). |
+| Structure or refactoring | Keep changes local to their responsibilities and preserve supported behavior. See [architecture](references/architecture-and-readability.md) and [code craft](references/code-craft.md). |
+| A suspected shortcut | Trace its consequence and choose a check that could expose it. See [failure patterns](references/agent-failure-patterns.md). |
+| A new account-backed feature | See the [worked example](references/vertical-slice-playbook.md). |
 
-## Verify the result and retained behavior
+## Verify and report
 
-Exercise the changed behavior through an entry point its caller actually uses. For an authentication UI change, navigate from signed out through sign-in to the private screen. For a storage change, inspect the persisted result after reload. Assert the expected result from the requirement, including a meaningful negative case where relevant.
+Exercise the change through an entry point its caller uses. Navigate through a changed sign-in flow. Reload after a storage change. Check a relevant failure path.
 
-After a revision, rerun the affected earlier checks alongside the new acceptance check. If a repair fails, inspect the first divergence from the last working state before making another edit. Change an existing expectation only when the revised requirement explains why.
+After a revision, rerun checks for the earlier behavior that still applies. If a repair fails, inspect where it diverges from the last working state. Change an expectation when the requirement explains why.
 
-Use the [verification and release guide](references/verification-and-release.md) to choose evidence proportionate to the claim. Report the behavior observed, checks run, failures and remaining gaps. A passing package check verifies packaging alone.
+Use the [verification guide](references/verification-and-release.md) to choose proportionate checks and assess review findings. Report what changed, what you observed and any remaining gaps. Publish or affect live systems within the user's authorization.
